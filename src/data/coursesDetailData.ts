@@ -31,6 +31,18 @@ export type CourseDetail = {
   lessons: CourseLessonItem[];
 };
 
+// Pertemuan kelas berbayar yang videonya hanya disimpan di database (ruang belajar). ID YouTube sengaja
+// tidak ditulis di sini karena file ini ikut terkirim ke semua pengunjung web.
+const lockedLessons = (titlePrefix: string, cover: string, numbers: number[]): CourseLessonItem[] =>
+  numbers.map((n) => ({
+    sortOrder: n,
+    title: `${titlePrefix} (Pertemuan-${n})`,
+    youtubeId: '',
+    youtubeUrl: '',
+    thumbnailUrl: cover,
+    duration: 'Video Pembahasan',
+  }));
+
 export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
   'kajian-tajwid-online': {
     slug: 'kajian-tajwid-online',
@@ -111,7 +123,7 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
     price: 200000,
     priceFormatted: 'Rp200.000',
     duration: '25 pertemuan',
-    schedule: 'Akses kapan saja (16 video siap tonton)',
+    schedule: 'Akses kapan saja (25 video siap tonton)',
     channelName: 'Al-Madraj Edu',
     overview: 'Kajian fikih komprehensif bermazhab Syafi\'i yang membedah matan rujukan Matan Abi Syuja\' (Ghayat al-Ikhtishar) kata demi kata. Dirancang membantu mahasiswa memetakan dhabith, ta\'lil, dan rincian furu\'iyah fikih ibadah hingga muamalah secara runtut dan terstruktur.',
     outcomes: [
@@ -126,7 +138,7 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
       'Pembelajar yang ingin memahami hukum ibadah sehari-hari berdasarkan dalil dan kaidah mazhab.'
     ],
     facilities: [
-      '16 Video pembelajaran YouTube Al-Madraj Edu dengan visual jernih',
+      '25 Video pembelajaran YouTube Al-Madraj Edu dengan visual jernih',
       'Akses ke bab-bab lanjutan yang terus di-update secara berkala',
       'Diktat teks matan Abi Syuja\' & catatan faedah ibarat kitab',
       'Watermark proteksi akun dan tracker progress belajar otomatis'
@@ -275,7 +287,8 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
         thumbnailUrl: 'https://i.ytimg.com/vi/jcQYEQ6VoGY/hqdefault.jpg',
         duration: 'Video Pembahasan',
         description: 'Syarat & rukun haji, kewajiban ihram dari miqat, serta rincian dam pelanggaran.'
-      }
+      },
+      ...lockedLessons('Dars Matan Abi Syuja\'', '/courses/cover-fikih-matan-abi-syuja.png', [17, 18, 19, 20, 21, 22, 23, 24, 25])
     ]
   },
 
@@ -292,8 +305,8 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
     tutorAlmamater: 'Fakultas Ushuluddin Univ. Al-Azhar, Kairo',
     price: 240000,
     priceFormatted: 'Rp240.000',
-    duration: '24 pertemuan',
-    schedule: 'Akses kapan saja (15 video siap tonton)',
+    duration: '26 pertemuan',
+    schedule: 'Akses kapan saja (26 video siap tonton)',
     channelName: 'Al-Madraj Edu',
     overview: 'Kajian mendalam ilmu tauhid berhaluan Ahlussunnah wal Jama\'ah (Asy\'ariyyah-Maturidiyyah) menguraikan bait-bait nazham Jawharat at-Tawhid karya Imam al-Laqqani beserta penjelasannya dalam syarah Ithaf al-Murid. Mengokohkan dalil naqli dan rasional aqli dalam berakidah.',
     outcomes: [
@@ -308,7 +321,7 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
       'Para guru dan asatidz yang mengajarkan akidah Ahlussunnah wal Jama\'ah.'
     ],
     facilities: [
-      '15 Video rekaman materi YouTube Al-Madraj Edu beresolusi tinggi',
+      '26 Video rekaman materi YouTube Al-Madraj Edu beresolusi tinggi',
       'Akses ke bab-bab lanjutan yang terus diunggah sesuai kurikulum',
       'Matan nazham Jawharat at-Tawhid dan transkrip pembahasan kitab',
       'Penyimpanan progress otomatis dan evaluasi pemahaman mandiri'
@@ -448,7 +461,9 @@ export const COURSES_DETAIL_DATA: Record<string, CourseDetail> = {
         thumbnailUrl: 'https://i.ytimg.com/vi/6y83OdHbzX4/hqdefault.jpg',
         duration: 'Video Pembahasan',
         description: 'Syafa\'at \'Uzhma Nabi ﷺ, keabadian Surga dan Neraka, serta khulasah Ithaf al-Murid.'
-      }
+      },
+      // Pertemuan 26 belum ada videonya.
+      ...lockedLessons('Dars Ithaf Al Murid', '/courses/cover-aqidah-ithaf-al-murid.png', [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27])
     ]
   },
 

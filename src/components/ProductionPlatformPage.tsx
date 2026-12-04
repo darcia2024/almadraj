@@ -10033,7 +10033,7 @@ const LearningRouteWithTracking = ({ path, user, profile, onNavigate, onError, o
       if (!loadedLessons.length) {
         const detail = getCourseDetail(slug);
         if (detail?.lessons?.length) {
-          loadedLessons = detail.lessons.map((item, idx) => ({
+          loadedLessons = detail.lessons.filter((item) => item.youtubeId).map((item, idx) => ({
             id: `${courseResult.data.id}-lesson-${idx + 1}`,
             course_id: courseResult.data.id,
             title: item.title,
