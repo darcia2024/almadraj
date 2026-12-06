@@ -161,8 +161,7 @@ export const BOOKS_DATA: BookItem[] = [
     publisher: 'Al-Madraj Publishing',
     coverImage: '/books/beragama-dengan-tenang.png',
     gradientCover: 'from-[#204037] via-[#2a9d8f] to-[#e76f51]',
-    price: 75000,
-    originalPrice: 90000,
+    price: 90000,
     stockStatus: 'preorder',
     targetRegion: 'Tersedia Jalur Pemesanan Mesir & Indonesia',
     contactPerson: {
@@ -173,7 +172,7 @@ export const BOOKS_DATA: BookItem[] = [
     orderSteps: [
       'Pilih jalur pemesanan sesuai lokasi (Mesir atau Indonesia)',
       'Isi Google Form pemesanan resmi',
-      'Lakukan pembayaran harga promo Pre-Order (Rp75.000)',
+      'Lakukan pembayaran harga Pre-Order (Rp90.000)',
       'Upload bukti transfer di Google Form untuk pengiriman buku'
     ],
     pages: 188,
@@ -184,10 +183,9 @@ export const BOOKS_DATA: BookItem[] = [
     keyFeatures: [
       'Kata Pengantar dari Habib Ahmad Mujtaba bin Syihab',
       'Tersedia 2 jalur pemesanan & distribusi resmi: Mesir & Indonesia',
-      'Solusi praktis berbasis fikih mazhab Syafi\'i dan tazkiyatun nufus',
-      'Harga promo spesial pre-order Rp75.000 (hemat Rp15.000)'
+      'Solusi praktis berbasis fikih mazhab Syafi\'i dan tazkiyatun nufus'
     ],
-    whatsappMessage: "Assalamu'alaikum Ust. Watra Sarajeva, saya ingin memesan Pre-Order Buku 'Beragama Dengan Tenang' (Harga PO Rp75.000). Mohon link Google Form untuk wilayah saya.",
+    whatsappMessage: "Assalamu'alaikum Ust. Watra Sarajeva, saya ingin memesan Pre-Order Buku 'Beragama Dengan Tenang' (Harga PO Rp90.000). Mohon link Google Form untuk wilayah saya.",
     is_published: true,
     sort_order: 3
   }
